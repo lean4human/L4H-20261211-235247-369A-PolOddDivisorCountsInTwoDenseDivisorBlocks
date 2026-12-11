@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235247-369A-PolOddDivisorCountsInTwoDenseDivisorBlocks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, write its positive divisors in increasing order as $1=d_1<\\cdots<d_t=n$. For $1\\le i<t$, split this list immediately after $d_i$ exactly when $d_{i+1}>2d_i$. Write the resulting maximal consecutive blocks as $B_1,\\ldots,B_r$, in their original order. Let $\\nu_2(n)$ be the exponent of $2$ in the prime factorization of $n$.\n\nProve that for every $n\\ge 1$ and every $k$ with $1\\le k\\le r$,\n\n$$|B_k|=(\\nu_2(n)+1)\\,\\bigl|\\{d\\in B_k\\mid d\\text{ is odd}\\}\\bigr|.$$",
+          "title": "Pol’s conjecture on odd divisor counts in maximal two-dense blocks",
+          "value": "The identity determines the length of each maximal block from its count of odd divisors and the exponent of two in the integer. The maximum-length formula follows by taking maxima over the same blocks."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，将它的所有正约数按升序排列为 $1=d_1<\\cdots<d_t=n$。对 $1\\le i<t$，恰在 $d_{i+1}>2d_i$ 时于 $d_i$ 之后切开。按原顺序将得到的极大连续块记为 $B_1,\\ldots,B_r$。设 $\\nu_2(n)$ 为 $n$ 的素因数分解中 $2$ 的指数。\n\n证明对每个 $n\\ge 1$ 和每个满足 $1\\le k\\le r$ 的 $k$，都有\n\n$$|B_k|=(\\nu_2(n)+1)\\,\\bigl|\\{d\\in B_k\\mid d\\equiv 1\\pmod 2\\}\\bigr|.$$",
+          "title": "Pol 关于极大二密约数块中奇约数个数的猜想",
+          "value": "该恒等式由每个极大块中的奇约数个数及原整数中二的素因数指数确定块长。对同一组块取最大值即可得到最大块长度公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Omar E. Pol"
+        ],
+        "locator": "OEIS A384222, Conjecture Two in the Formula section. The Comments section gives the definition of the maximal blocks and the proof of Conjecture Two.",
+        "path": "README.md",
+        "prior_credit": "Omar E. Pol proposed the conjecture on April 13, 2026. Hriday Rungta gave the published proof on October 20, 2026. The TrureTuring proof of the related maximum formula establishes this identity for each block as a local lemma.",
+        "revision": "833db336aa848d992cd8c06abe41bf141239fd10",
+        "sha256": "6b37d146f9e86bcc0756b445f7aba5f140d3a501b5140a0399492bcee0bc4666"
+      },
+      "state": "preparing",
+      "target_digest": "b8a1eca0ce0e35934b64e550600f39dd10a455caf5bbe2ea1d759d734aeea977"
+    }
+  }
 }
