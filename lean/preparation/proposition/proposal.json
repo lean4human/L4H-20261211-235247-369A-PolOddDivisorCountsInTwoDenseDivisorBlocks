@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$",
+      "id": "positive-n",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write its positive divisors in increasing order as $1=d_1<\\cdots<d_t=n$.",
+      "id": "ordered-divisors",
+      "lean_fragment": "n.divisorsAntidiagonalList.map Prod.fst",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le i<t$, split this list immediately after $d_i$ exactly when $d_{i+1}>2d_i$. Write the resulting maximal consecutive blocks as $B_1,\\ldots,B_r$, in their original order.",
+      "id": "maximal-splitting",
+      "lean_fragment": "let blocks := (n.divisorsAntidiagonalList.map Prod.fst).splitBy\n      (fun a b => decide (b ≤ 2 * a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every $k$ with $1\\le k\\le r$",
+      "id": "actual-blocks",
+      "lean_fragment": "∀ block : List ℕ, block ∈ blocks →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\nu_2(n)$ be the exponent of $2$ in the prime factorization of $n$.",
+      "id": "ruler-factor",
+      "lean_fragment": "n.factorization 2 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Adjacent divisors with $d_{i+1}=2d_i$ stay in the same block. The partition includes singleton blocks, including the sole block for $n=1$, where $\\nu_2(1)=0$.",
+      "id": "inclusive-edge-and-unit",
+      "lean_fragment": "(fun a b => decide (b ≤ 2 * a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|B_k|=(\\nu_2(n)+1)\\,\\bigl|\\{d\\in B_k\\mid d\\text{ is odd}\\}\\bigr|.$$",
+      "id": "block-count-identity",
+      "lean_fragment": "block.length = (n.factorization 2 + 1) *\n        (block.filter (fun d => decide (Odd d))).length",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-833db336aa848d992cd8c06abe41bf141239fd10",
+  "reading": {
+    "en": {
+      "contribution": "The identity gives each block length from its odd-divisor count and one plus the exponent of two in the integer. Taking maxima over the same blocks yields the related maximum-length formula.",
+      "credit": "Omar E. Pol proposed Conjecture Two on April 13, 2026 and later gave the maximal block definition. Hriday Rungta published the proof on October 20, 2026. The fixed TrureTuring maximum theorem contains the formal blockwise identity as a local lemma.",
+      "motivation": "The partition records where the next positive divisor exceeds twice the preceding one. The odd divisors index the equal-length doubling chains within each maximal block.",
+      "statement": "For a positive integer $n$, write its positive divisors in increasing order as $1=d_1<\\cdots<d_t=n$. For $1\\le i<t$, split this list immediately after $d_i$ exactly when $d_{i+1}>2d_i$. Write the resulting maximal consecutive blocks as $B_1,\\ldots,B_r$, in their original order. Let $\\nu_2(n)$ be the exponent of $2$ in the prime factorization of $n$.\n\nProve that for every $n\\ge 1$ and every $k$ with $1\\le k\\le r$,\n\n$$|B_k|=(\\nu_2(n)+1)\\,\\bigl|\\{d\\in B_k\\mid d\\text{ is odd}\\}\\bigr|.$$",
+      "title": "Pol’s conjecture on odd divisor counts in maximal two-dense blocks"
+    },
+    "zh": {
+      "contribution": "该恒等式以块内奇约数个数乘以原整数中二的素因数指数加一所得的因子，给出每个实际块的长度。对同一组块取最大值即可得到相关的最大块长公式。",
+      "credit": "Omar E. Pol 于二零二六年四月十三日提出猜想二，随后给出极大块的定义。Hriday Rungta 于同年十月二十日在评注栏发表证明。固定版本的 TrureTuring 最大值定理包含逐块等式的形式化局部引理。",
+      "motivation": "这种分块记录后一个正约数大于前一个正约数两倍的位置。每个极大块中的奇约数对应块内等长的连续翻倍链。",
+      "statement": "对正整数 $n$，将它的所有正约数按升序排列为 $1=d_1<\\cdots<d_t=n$。对 $1\\le i<t$，恰在 $d_{i+1}>2d_i$ 时于 $d_i$ 之后切开。按原顺序将得到的极大连续块记为 $B_1,\\ldots,B_r$。设 $\\nu_2(n)$ 为 $n$ 的素因数分解中 $2$ 的指数。\n\n证明对每个 $n\\ge 1$ 和每个满足 $1\\le k\\le r$ 的 $k$，都有\n\n$$|B_k|=(\\nu_2(n)+1)\\,\\bigl|\\{d\\in B_k\\mid d\\equiv 1\\pmod 2\\}\\bigr|.$$",
+      "title": "Pol 关于极大二密约数块中奇约数个数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235247-369A-PolOddDivisorCountsInTwoDenseDivisorBlocks",
+  "review_scope": {
+    "boundary_cases": "An exact doubling stays in the same block. For one there is one singleton block and the exponent of two is zero.",
+    "correspondence": {
+      "conclusion": "The block length equals its odd-divisor count multiplied by one plus the exponent of two in the original integer.",
+      "correspondence": "Sorted first projections give the divisor list, adjacent splitting gives the blocks, membership encodes valid positions, and filtered length gives the odd-divisor count.",
+      "definitions": "List the positive divisors in increasing order and join neighboring entries at ratios at most two. The exponent at two is its multiplicity as a prime factor.",
+      "hypotheses": "Choose a positive natural number and an actual block of the prescribed maximal partition of its complete divisor list.",
+      "reviewer": "site-review-6WJ9rxJTqvf7CvW4dv8EEVvoW9r5ScwBPFau7Je3EUU",
+      "scope": "The frozen target covers Pol’s full second conjecture. His first conjecture concerns reversal of the row, and the related maximum formula concerns its extrema.",
+      "source_statement": "Pol’s second conjecture expresses each entry of the triangular array as the ruler function times the odd-divisor count in the corresponding maximal block."
+    },
+    "dependencies": "The target uses Mathlib’s divisor antidiagonal, list splitting, factorization and oddness. The registered proof uses complete doubling chains in those same blocks.",
+    "domains": "The row index is a positive natural number and the block is a list of natural numbers belonging to the constructed partition.",
+    "nonvacuity": "Every positive integer has divisor one, so its block family has a member. The row indexed by one gives both sides equal to one.",
+    "preparer": "site-publication-833db336aa848d992cd8c06abe41bf141239fd10",
+    "reviewer": "site-review-6WJ9rxJTqvf7CvW4dv8EEVvoW9r5ScwBPFau7Je3EUU",
+    "source_sha256": "6b37d146f9e86bcc0756b445f7aba5f140d3a501b5140a0399492bcee0bc4666",
+    "target_digest": "b8a1eca0ce0e35934b64e550600f39dd10a455caf5bbe2ea1d759d734aeea977"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Omar E. Pol"
+    ],
+    "locator": "OEIS A384222, Conjecture Two in the Formula section. The Comments section gives the definition of the maximal blocks and the proof of Conjecture Two.",
+    "path": "README.md",
+    "prior_credit": "Omar E. Pol proposed the conjecture on April 13, 2026. Hriday Rungta gave the published proof on October 20, 2026. The TrureTuring proof of the related maximum formula establishes this identity for each block as a local lemma.",
+    "revision": "833db336aa848d992cd8c06abe41bf141239fd10",
+    "sha256": "6b37d146f9e86bcc0756b445f7aba5f140d3a501b5140a0399492bcee0bc4666"
+  },
+  "source_digest": "6b37d146f9e86bcc0756b445f7aba5f140d3a501b5140a0399492bcee0bc4666",
+  "sources": {
+    "README.md": {
+      "sha256": "6b37d146f9e86bcc0756b445f7aba5f140d3a501b5140a0399492bcee0bc4666"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    let blocks := (n.divisorsAntidiagonalList.map Prod.fst).splitBy\n      (fun a b => decide (b ≤ 2 * a))\n    ∀ block : List ℕ, block ∈ blocks →\n      block.length = (n.factorization 2 + 1) *\n        (block.filter (fun d => decide (Odd d))).length\n",
+    "state": "preparing",
+    "target_digest": "b8a1eca0ce0e35934b64e550600f39dd10a455caf5bbe2ea1d759d734aeea977"
+  },
+  "target_id": "proposition"
+}
