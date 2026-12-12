@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One is in the domain and starts the triangular array.",
+      "clause": "positive-n",
+      "conclusion": "Every positive row is covered by the block identity.",
+      "definitions": "Strict positivity on a natural number gives exactly the positive integer domain.",
+      "dependencies": "The positive domain comes from the sequence name and the ordered divisor definition.",
+      "hypotheses": "Positivity is the sole hypothesis on the row index.",
+      "nonvacuity": "The divisor one is present in every admissible row.",
+      "quantifiers": "The sequence name gives every positive integer as an admissible row index.",
+      "scope_and_credit": "Pol’s second conjecture applies to every positive row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one, the two endpoints denote the same single list entry.",
+      "clause": "ordered-divisors",
+      "conclusion": "The projected list is the full sorted divisor list with endpoints one and the row index.",
+      "definitions": "First components of the divisor antidiagonal enumerate the positive divisors in strictly increasing order.",
+      "dependencies": "Mathlib’s divisor antidiagonal membership and strict sortedness lemmas justify the list representation.",
+      "hypotheses": "The factor pairs belong to the same positive integer appearing as the row index.",
+      "nonvacuity": "Every admissible row contains the factor pair whose first component is one.",
+      "quantifiers": "For each positive row index, every positive divisor occurs exactly once.",
+      "scope_and_credit": "The ordered list comes from Pol’s October definition of the blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exact doubling continues the block, and the outer endpoints require no exterior comparisons.",
+      "clause": "maximal-splitting",
+      "conclusion": "Each strict gap causes a cut, yielding the maximal consecutive blocks in the original order.",
+      "definitions": "Adjacent entries stay together exactly when the next is at most twice the preceding entry.",
+      "dependencies": "Adjacent list splitting, flattening and strict separation across block boundaries realize the source partition.",
+      "hypotheses": "The input is the complete increasing divisor list, and the continuation test compares neighboring entries.",
+      "nonvacuity": "Every entry belongs to a yielded block, including any isolated entry between strict gaps.",
+      "quantifiers": "The rule applies to each adjacent pair and determines all blocks in each row.",
+      "scope_and_credit": "Pol’s October comments give the internal inequality and the boundary inequalities defining maximality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last positions are included. A one-block partition has exactly one position.",
+      "clause": "actual-blocks",
+      "conclusion": "Each indexed block is a member, and every member occurs at some valid index.",
+      "definitions": "The block at each valid index is the divisor list used on both sides of the equality.",
+      "dependencies": "The correspondence uses the equivalence of a valid list position and a witness of membership.",
+      "hypotheses": "Membership selects the blocks of the prescribed partition of the same positive integer.",
+      "nonvacuity": "The first block contains divisor one, so an actual block exists in every row.",
+      "quantifiers": "Each valid one-based index selects an actual block. Lean quantifies over every member of the same block list.",
+      "scope_and_credit": "The per-position scope comes from Pol’s second conjecture and yields the related maximum formula as a consequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For odd integers, including one, the exponent is zero and the multiplier is one.",
+      "clause": "ruler-factor",
+      "conclusion": "The multiplier on the odd count is the ruler function of the original integer.",
+      "definitions": "The factorization at the prime two supplies its exponent, which is increased by one.",
+      "dependencies": "The linked ruler function is the valuation of twice the integer. Rungta’s proof identifies it as the exponent plus one.",
+      "hypotheses": "The integer is positive, so the exponent is interpreted in the ordinary prime factorization.",
+      "nonvacuity": "The multiplier is positive and defined throughout the stated domain.",
+      "quantifiers": "For each positive row the multiplier depends only on the integer and applies to all its blocks.",
+      "scope_and_credit": "Pol used the ruler function in the conjecture, and Rungta gave the prime exponent interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one the list consists of divisor one, and the exponent at two is zero.",
+      "clause": "inclusive-edge-and-unit",
+      "conclusion": "At an exact doubling the pair stays joined. At one, the single block has one odd divisor.",
+      "definitions": "The inclusive continuation test retains exact doublings and permits singleton blocks.",
+      "dependencies": "This interpretation follows from the sorted divisor list, adjacent splitting and natural factorization.",
+      "hypotheses": "Both neighboring entries, when present, are positive divisors of the same integer.",
+      "nonvacuity": "The unit row has an actual block and makes both sides of the identity equal one.",
+      "quantifiers": "The continuation rule covers every adjacent exact doubling, and the domain includes the unit row.",
+      "scope_and_credit": "These boundary cases are included by Pol’s maximal block definition and the multiplier in his formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit block gives equality of ones. In every odd row all divisors are odd and the multiplier is one.",
+      "clause": "block-count-identity",
+      "conclusion": "Block length equals the exponent-plus-one multiplier times the filtered length, exactly as in the sequence identity.",
+      "definitions": "Filtering by oddness counts the odd members because the sorted divisor list contains each divisor once.",
+      "dependencies": "The written proof uses complete doubling chains. The fixed upstream local lemma gives the identical blockwise equality.",
+      "hypotheses": "The same actual block determines both lengths, and the multiplier uses the integer of its row.",
+      "nonvacuity": "The divisor one ensures an actual block in every positive row, and the unit row gives an explicit instance.",
+      "quantifiers": "The equality is required for every positive row index and each actual block of the row.",
+      "scope_and_credit": "Pol posed the conjecture, Rungta published its proof, and TrureTuring formalized the equality inside the maximum theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4364b054e7be5cc9eb5ee6d89f4a7b5a753fbe9ab6947569e7b6a56b1be8940b",
+  "repository": "lean4human/L4H-20261211-235247-369A-PolOddDivisorCountsInTwoDenseDivisorBlocks",
+  "reviewer_operation": "site-review-6WJ9rxJTqvf7CvW4dv8EEVvoW9r5ScwBPFau7Je3EUU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source name fixes the positive row domain and the meaning of its entries. Pol’s comments fix the sorted list and both conditions defining maximal blocks. The second conjecture covers every actual block index. The linked ruler function and odd-count array fix the two factors, and Rungta’s proof gives the exponent-plus-one interpretation. The frozen target covers every row and actual block and retains the entire stated equation.",
+  "source_digest": "6b37d146f9e86bcc0756b445f7aba5f140d3a501b5140a0399492bcee0bc4666",
+  "target_id": "proposition"
+}
