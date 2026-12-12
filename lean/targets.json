@@ -24,6 +24,30 @@
           "value": "该恒等式由每个极大块中的奇约数个数及原整数中二的素因数指数确定块长。对同一组块取最大值即可得到最大块长度公式。"
         }
       },
+      "review": {
+        "boundary_cases": "An exact doubling stays in the same block. For one there is one singleton block and the exponent of two is zero.",
+        "correspondence": {
+          "conclusion": "The block length equals its odd-divisor count multiplied by one plus the exponent of two in the original integer.",
+          "correspondence": "Sorted first projections give the divisor list, adjacent splitting gives the blocks, membership encodes valid positions, and filtered length gives the odd-divisor count.",
+          "definitions": "List the positive divisors in increasing order and join neighboring entries at ratios at most two. The exponent at two is its multiplicity as a prime factor.",
+          "hypotheses": "Choose a positive natural number and an actual block of the prescribed maximal partition of its complete divisor list.",
+          "reviewer": "site-review-6WJ9rxJTqvf7CvW4dv8EEVvoW9r5ScwBPFau7Je3EUU",
+          "scope": "The frozen target covers Pol’s full second conjecture. His first conjecture concerns reversal of the row, and the related maximum formula concerns its extrema.",
+          "source_statement": "Pol’s second conjecture expresses each entry of the triangular array as the ruler function times the odd-divisor count in the corresponding maximal block."
+        },
+        "dependencies": "The target uses Mathlib’s divisor antidiagonal, list splitting, factorization and oddness. The registered proof uses complete doubling chains in those same blocks.",
+        "domains": "The row index is a positive natural number and the block is a list of natural numbers belonging to the constructed partition.",
+        "evidence": {
+          "audit_sha256": "e1cf5cb90e1ff411a8bb311d38d54c86ac29393e6d709a53daa3be4b9d64ef62",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4364b054e7be5cc9eb5ee6d89f4a7b5a753fbe9ab6947569e7b6a56b1be8940b"
+        },
+        "nonvacuity": "Every positive integer has divisor one, so its block family has a member. The row indexed by one gives both sides equal to one.",
+        "preparer": "site-publication-833db336aa848d992cd8c06abe41bf141239fd10",
+        "reviewer": "site-review-6WJ9rxJTqvf7CvW4dv8EEVvoW9r5ScwBPFau7Je3EUU",
+        "source_sha256": "6b37d146f9e86bcc0756b445f7aba5f140d3a501b5140a0399492bcee0bc4666",
+        "target_digest": "b8a1eca0ce0e35934b64e550600f39dd10a455caf5bbe2ea1d759d734aeea977"
+      },
       "source": {
         "authors": [
           "Omar E. Pol"
@@ -34,7 +58,7 @@
         "revision": "833db336aa848d992cd8c06abe41bf141239fd10",
         "sha256": "6b37d146f9e86bcc0756b445f7aba5f140d3a501b5140a0399492bcee0bc4666"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b8a1eca0ce0e35934b64e550600f39dd10a455caf5bbe2ea1d759d734aeea977"
     }
   }
